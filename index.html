@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseCRM | Salesforce-style Lead & Opportunity Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1>PulseCRM</h1>
+        <p>Salesforce-inspired workspace for core sales workflows.</p>
+        <nav>
+          <button class="nav-link active" data-section="dashboard">Dashboard</button>
+          <button class="nav-link" data-section="leads">Leads</button>
+          <button class="nav-link" data-section="opportunities">Opportunities</button>
+          <button class="nav-link" data-section="tasks">Tasks</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header>
+          <h2 id="section-title">Dashboard</h2>
+          <p id="section-subtitle">Track lead conversion and revenue pipeline in one view.</p>
+        </header>
+
+        <section id="dashboard" class="panel active">
+          <div class="metrics" id="metrics"></div>
+          <div class="cards-row">
+            <article class="card">
+              <h3>Lead Conversion Funnel</h3>
+              <div id="funnel"></div>
+            </article>
+            <article class="card">
+              <h3>Recent Activity</h3>
+              <ul id="activity-log"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="leads" class="panel">
+          <article class="card">
+            <h3>Add New Lead</h3>
+            <form id="lead-form">
+              <div class="form-grid">
+                <label>
+                  Name
+                  <input required name="name" placeholder="Morgan Lee" />
+                </label>
+                <label>
+                  Company
+                  <input required name="company" placeholder="Acme Corp" />
+                </label>
+                <label>
+                  Value ($)
+                  <input required name="value" type="number" min="100" step="100" placeholder="12000" />
+                </label>
+                <label>
+                  Source
+                  <select name="source">
+                    <option>Website</option>
+                    <option>Referral</option>
+                    <option>Outbound</option>
+                    <option>Event</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="primary-btn">Create Lead</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h3>Lead List</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Company</th>
+                  <th>Value</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="lead-table"></tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="opportunities" class="panel">
+          <div class="kanban" id="kanban"></div>
+        </section>
+
+        <section id="tasks" class="panel">
+          <article class="card">
+            <h3>Follow-up Tasks</h3>
+            <form id="task-form" class="task-form">
+              <input required name="task" placeholder="Call Alex about pricing" />
+              <input required name="due" type="date" />
+              <button class="primary-btn" type="submit">Add Task</button>
+            </form>
+            <ul id="task-list" class="task-list"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

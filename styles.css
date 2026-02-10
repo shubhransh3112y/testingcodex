@@ -1,0 +1,278 @@
+:root {
+  --bg: #f3f6ff;
+  --surface: #ffffff;
+  --primary: #1f70ff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dce4f5;
+  --success: #0f9f64;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: linear-gradient(160deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  padding: 2rem 1.25rem;
+}
+
+.sidebar h1 {
+  margin-top: 0;
+  font-size: 1.7rem;
+}
+
+.sidebar p {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+nav {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+}
+
+.nav-link {
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #dbeafe;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.main-content {
+  padding: 1.5rem;
+}
+
+header h2 {
+  margin-bottom: 0.2rem;
+}
+
+header p {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 1rem;
+}
+
+.metric-card span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 1.4rem;
+  margin-top: 0.3rem;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 1rem;
+}
+
+#funnel {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.funnel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: #f8faff;
+}
+
+#activity-log,
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+#activity-log li,
+.task-list li {
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.6rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.5rem;
+}
+
+.primary-btn {
+  margin-top: 0.7rem;
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  padding: 0.22rem 0.45rem;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.status-new {
+  background: #e0ecff;
+  color: #1047b7;
+}
+
+.status-qualified {
+  background: #d5fbe8;
+  color: #066a3f;
+}
+
+.status-opportunity {
+  background: #fef2d8;
+  color: #915a03;
+}
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.column {
+  background: #edf2ff;
+  border: 1px solid #d5dfff;
+  border-radius: 0.8rem;
+  padding: 0.7rem;
+}
+
+.column h4 {
+  margin-top: 0;
+}
+
+.opportunity-card {
+  background: white;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  padding: 0.55rem;
+  margin-bottom: 0.55rem;
+}
+
+.inline-btn {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: white;
+  cursor: pointer;
+  padding: 0.3rem 0.45rem;
+}
+
+.task-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+@media (max-width: 940px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-row,
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+}
